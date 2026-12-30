@@ -23,26 +23,6 @@ The solution uses the **Binary Search** algorithm to efficiently find the target
 
 4. If the target is not found after the loop, return `-1`.
 
-## Python Solution
-
-```python
-class Solution:
-    def search(self, nums: List[int], target: int) -> int:
-        l, r = 0, len(nums) - 1
-
-        while l <= r:
-            m = l + ((r - l) // 2)
-
-            if nums[m] > target:
-                r = m - 1
-            elif nums[m] < target:
-                l = m + 1
-            else:
-                return m
-
-        return -1
-```
-
 ## Complexity Analysis
 
 | Complexity | Value | Explanation |
