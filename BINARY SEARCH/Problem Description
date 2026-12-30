@@ -1,0 +1,76 @@
+# Binary Search – LeetCode
+
+## Problem Description
+Given a sorted array of integers `nums` and an integer `target`, return the index of the target if it exists in the array. Otherwise, return `-1`.
+
+The solution uses the **Binary Search** algorithm to efficiently find the target element.
+
+## Approach: Binary Search
+
+1. Initialize two pointers:
+   - `l = 0` (left boundary)
+   - `r = len(nums) - 1` (right boundary)
+
+2. Calculate the middle index:
+   ```python
+   m = l + ((r - l) // 2)
+   ```
+
+3. Compare the middle element with the target:
+   - If `nums[m] > target`, search the left half by updating `r = m - 1`.
+   - If `nums[m] < target`, search the right half by updating `l = m + 1`.
+   - If `nums[m] == target`, return `m`.
+
+4. If the target is not found after the loop, return `-1`.
+
+## Python Solution
+
+```python
+class Solution:
+    def search(self, nums: List[int], target: int) -> int:
+        l, r = 0, len(nums) - 1
+
+        while l <= r:
+            m = l + ((r - l) // 2)
+
+            if nums[m] > target:
+                r = m - 1
+            elif nums[m] < target:
+                l = m + 1
+            else:
+                return m
+
+        return -1
+```
+
+## Complexity Analysis
+
+| Complexity | Value | Explanation |
+|---|---|---|
+| Time Complexity | O(log n) | Search space is divided in half in every iteration. |
+| Space Complexity | O(1) | Uses only a constant amount of extra space. |
+
+## Key Concepts Learned
+- Binary Search
+- Two Pointers (`left` and `right`)
+- Sorted Array Traversal
+- Efficient Searching Algorithms
+- Time and Space Complexity Analysis
+
+## Example
+
+**Input:**
+```python
+nums = [-1, 0, 3, 5, 9, 12]
+target = 9
+```
+
+**Output:**
+```python
+4
+```
+
+**Explanation:** The target `9` is present at index `4`.
+
+## LeetCode
+[Binary Search – LeetCode 704](https://leetcode.com/problems/binary-search/)
